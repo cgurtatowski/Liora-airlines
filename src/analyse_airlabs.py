@@ -12,3 +12,17 @@ for vol in vols:
 
 print(min(horaires))
 print(max(horaires))
+
+exploitants = set()
+statuts = {}
+
+for vol in vols:
+    if vol.get("cs_flight_iata") is None:
+        exploitants.add(vol.get("airline_iata"))
+    s = vol.get("status")
+    statuts[s] = statuts.get(s, 0) + 1
+
+print(exploitants)
+print(statuts)
+print([v["dep_time"] for v in vols[:5]])
+print([v["dep_time"] for v in vols[-5:]])
