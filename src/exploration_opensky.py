@@ -13,9 +13,22 @@ donnees = reponse.json()
 #print(donnees["states"][0])
 
 premier_avion = donnees["states"][0]
-print(premier_avion[1].strip())
-print(premier_avion[7])
+#print(premier_avion[1].strip())
+#print(premier_avion[7])
 
-print(len(donnees["states"]))
-print(len(donnees))
-print(len(premier_avion))
+#print(len(donnees["states"]))
+#print(len(donnees))
+#print(len(premier_avion))
+for avion in donnees["states"]:
+    callsign = avion[1]
+    altitude = avion[7]
+
+    if callsign is None:
+        nom = "callsign inconnu"
+    else:
+        nom = callsign.strip()
+
+    if altitude is None:
+        print(nom, "altitude inconnue")
+    else:
+        print(nom, altitude * 3.28)
