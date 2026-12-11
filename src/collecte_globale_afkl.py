@@ -37,7 +37,7 @@ ENTETES = {"API-Key": CLE, "Accept": "application/hal+json"}
 COMPAGNIES = "AF,KL"            # compagnies qui OPÈRENT le vol
 DATE_DEBUT = date(2026, 6, 15)  # environ 180 jours avant le 11/12/2026
 DATE_FIN = date(2026, 12, 10)   # hier
-NB_MEMBRES = 4
+NB_MEMBRES = 1                  # 1 = je collecte seul (Mac) ; 2 = Mac + PC ; 4 = tout le groupe
 MAX_APPELS = 95                 # on garde une marge sous le quota de 100/jour
 PAUSE = 1.1                     # secondes entre deux appels (limite : 1/s)
 
