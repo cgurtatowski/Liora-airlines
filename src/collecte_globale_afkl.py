@@ -142,8 +142,8 @@ for jour in mes_jours:
         nb_appels = nb_appels + 1
         time.sleep(PAUSE)
 
-        if code == 429:
-            ecrire_journal(f"{jour} | page 0 | code 429 : quota dépassé, on s'arrête.")
+        if code in (403, 429):
+            ecrire_journal(f"{jour} | page 0 | code {code} : quota dépassé, on s'arrête.")
             break
         if code != 200:
             ecrire_journal(f"{jour} | page 0 | code {code} : jour sauté.")
@@ -166,8 +166,8 @@ for jour in mes_jours:
         nb_appels = nb_appels + 1
         time.sleep(PAUSE)
 
-        if code == 429:
-            ecrire_journal(f"{jour} | page {numero_page} | code 429 : quota dépassé, on s'arrête.")
+        if code in (403, 429):
+            ecrire_journal(f"{jour} | page {numero_page} | code {code} : quota dépassé, on s'arrête.")
             arret = True
             break
         if code != 200:
