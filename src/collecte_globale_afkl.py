@@ -71,7 +71,13 @@ def telecharger_page(jour, numero_page):
         "pageSize": 100,
         "pageNumber": numero_page,
     }
-    reponse = requests.get(URL, headers=ENTETES, params=parametres)
+    # timeout=30 : si l'API ne répond pas en 30 secondes, on abandonne
+    # cet appel au lieu d'attendre indéfiniment
+    try:
+        reponse = requests.get(URL, headers=ENTETES, params=parametres, timeout=30)
+    except requests.exceptions.RequestException as erreur:
+        print(f"{jour} | page {numero_page} | pas de réponse ({type(erreur).__name__})")
+        return 0, None  # code 0 = pas de réponse ; la page sera reprise au prochain lancement
     code = reponse.status_code
 
     if code != 200:
